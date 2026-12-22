@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d1b"><title>AI VIDEO HUB</title>
+<style>
+:root{--bg:#090d1b;--panel:#111a2d;--panel2:#0d1527;--line:#24324d;--txt:#edf3ff;--muted:#9eacc5;--purple:#8057ff;--cyan:#22d3ee;--green:#36d399}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#28205b 0,transparent 38%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;background:#090d1beF;backdrop-filter:blur(12px);z-index:5}
+.brand{font-weight:900;letter-spacing:.5px;font-size:20px}.brand b{color:var(--cyan)}.brand span{color:#a88aff}
+nav{display:flex;gap:22px;color:var(--muted);font-size:14px}nav a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:auto;padding:36px 22px 70px}.hero{text-align:center;padding:28px 0 34px}.eyebrow{color:var(--cyan);font-size:13px;font-weight:700}.hero h1{font-size:clamp(30px,5vw,48px);margin:12px 0}.hero h1 em{font-style:normal;color:#a88aff}.hero p{color:var(--muted);max-width:650px;margin:0 auto;line-height:1.9}
+.tabs{display:flex;gap:10px;justify-content:center;margin:26px 0;flex-wrap:wrap}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:11px 20px;border-radius:12px;cursor:pointer;font-weight:700}.tab.active{background:linear-gradient(110deg,#6542dc,#3b6bd8);border-color:transparent;color:white}
+.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.8fr);gap:18px}.card{background:linear-gradient(145deg,#131e34,#0e1729);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 12px 40px #0002}.card h2{font-size:19px;margin:0 0 6px}.sub{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 20px}
+label{display:block;font-size:14px;font-weight:700;margin:16px 0 8px}textarea,select,input[type=text]{width:100%;background:#091225;border:1px solid #2b3b5b;border-radius:11px;padding:13px;color:var(--txt);font:inherit;outline:none}textarea{min-height:125px;resize:vertical}textarea:focus,select:focus{border-color:var(--purple)}
+.drop{border:1px dashed #52658b;border-radius:14px;padding:22px;text-align:center;background:#0a1427;color:var(--muted);cursor:pointer}.drop strong{display:block;color:var(--txt);margin:7px 0}.drop input{display:none}.preview{max-width:100%;max-height:190px;border-radius:10px;margin-top:12px;display:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.primary{width:100%;border:0;border-radius:12px;padding:14px;margin-top:20px;background:linear-gradient(100deg,#8057ff,#347fe7);color:white;font-weight:800;font-size:15px;cursor:pointer}.primary:disabled{opacity:.6;cursor:wait}
+.note{font-size:12px;color:#aab8d0;line-height:1.7;margin-top:12px}.status{display:none;margin-top:14px;padding:12px;border-radius:10px;background:#172943;color:#d9e8ff;font-size:13px;line-height:1.7}
+.sidebox{padding:15px;border:1px solid var(--line);border-radius:13px;background:#0b1528;margin-top:12px}.sidebox b{display:block;margin-bottom:5px}.sidebox p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}.pill{display:inline-block;font-size:11px;padding:4px 8px;border-radius:20px;background:#123b37;color:#74e6c0;margin-bottom:9px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.step{background:#101a2d;border:1px solid var(--line);padding:15px;border-radius:14px}.step strong{display:block;margin:7px 0}.step small{color:var(--muted);line-height:1.6}.footer{text-align:center;color:#73829d;font-size:12px;margin-top:40px}
+@media(max-width:800px){nav{display:none}.layout{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.wrap{padding:24px 14px 50px}.card{padding:17px}}
+</style></head>
+<body>
+<header><div class="brand">AI <b>VIDEO</b> <span>HUB</span></div><nav><a href="#create">إنشاء فيديو</a><a href="#how">كيف يعمل؟</a><a href="#about">حول المنصة</a></nav><div class="pill">نسخة تجريبية</div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">اصنع أفكارك بالفيديو والذكاء الاصطناعي</div><h1>حوّل <em>النصوص والصور</em> إلى فيديو</h1><p>مساحة عمل بسيطة لإنشاء أفكار الفيديوهات. اكتب وصفك أو ارفع صورة، جهّز الطلب، ثم اربطه بمزوّد توليد فيديو يدعم خطتك المجانية.</p></section>
+<div class="tabs"><button class="tab active" data-mode="text">✍️ نص إلى فيديو</button><button class="tab" data-mode="image">🖼️ صورة إلى فيديو</button></div>
+<section class="layout" id="create">
+<div class="card">
+<h2 id="formTitle">إنشاء فيديو من نص</h2><p class="sub" id="formSub">اكتب وصفاً واضحاً للمشهد الذي تريد إنشاءه.</p>
+<label for="prompt">وصف الفيديو</label><textarea id="prompt" placeholder="مثال: لقطة سينمائية لغروب الشمس فوق البحر، حركة كاميرا بطيئة، إضاءة ذهبية، واقعية عالية..."></textarea>
+<div id="imageArea" style="display:none"><label>الصورة المرجعية</label><label class="drop" for="imageFile"><span>＋</span><strong>اضغط لاختيار صورة من هاتفك</strong><small>PNG أو JPG أو WEBP</small><input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp"><img id="preview" class="preview" alt="معاينة الصورة"></label></div>
+<div class="row"><div><label for="ratio">أبعاد الفيديو</label><select id="ratio"><option value="9:16">عمودي 9:16 – TikTok / Reels</option><option value="16:9">أفقي 16:9 – YouTube</option><option value="1:1">مربع 1:1</option></select></div><div><label for="duration">المدة المطلوبة</label><select id="duration"><option value="5">5 ثوانٍ</option><option value="10" selected>10 ثوانٍ</option><option value="15">15 ثانية</option></select></div></div>
+<label for="style">الأسلوب البصري</label><select id="style"><option>واقعي سينمائي</option><option>أنيميشن ثلاثي الأبعاد</option><option>كرتوني</option><option>وثائقي</option><option>أنمي</option></select>
+<button class="primary" id="generate">جهّز طلب إنشاء الفيديو</button><div class="status" id="status" role="status"></div>
+<p class="note">ملاحظة: هذه النسخة هي واجهة أولية جاهزة للتطوير. توليد ملف فيديو فعلي يحتاج ربط خادم المنصة بمزوّد فيديو عبر API ومفتاح حسابك؛ لم يتم الادعاء بأن التوليد يعمل قبل هذا الربط.</p>
+</div>
+<aside class="card"><h2>مساحة العمل</h2><p class="sub">كل ما تحتاجه للبدء</p><div class="sidebox"><span class="pill">مجاني للبدء</span><b>لا تحتاج خبرة مونتاج</b><p>اكتب فكرتك بلغة بسيطة وحدد الشكل والمدة.</p></div><div class="sidebox"><b>🔐 حماية مفاتيح API</b><p>مفاتيح الخدمات توضع في الخادم فقط، ولا تُحفظ داخل المتصفح.</p></div><div class="sidebox"><b>📱 مصمم للهاتف</b><p>واجهة متجاوبة مع شاشات Android والكمبيوتر.</p></div><div class="sidebox"><b>🎬 مشاريعك القادمة</b><p>يمكن إضافة سجل للمشاريع، تنزيل النتائج، وقوالب جاهزة بعد ربط خدمة التوليد.</p></div></aside>
+</section>
+<section id="how" class="steps"><div class="step">① <strong>اكتب الفكرة</strong><small>صف المشهد والحركة والإضاءة والتفاصيل.</small></div><div class="step">② <strong>حدد الإعدادات</strong><small>اختر صورة مرجعية أو أبعاد الفيديو والمدة.</small></div><div class="step">③ <strong>اربط خدمة التوليد</strong><small>أرسل الطلب إلى مزوّد فيديو متاح بخطته المجانية.</small></div></section>
+<div class="footer" id="about">AI VIDEO HUB · واجهة أولية قابلة للتطوير · لا توجد خدمة توليد مفعّلة حتى إعداد مزوّد API</div>
+</main>
+<script>
+let mode='text', imageData=null;
+const tabs=[...document.querySelectorAll('.tab')], title=document.getElementById('formTitle'), sub=document.getElementById('formSub'), imageArea=document.getElementById('imageArea');
+tabs.forEach(t=>t.addEventListener('click',()=>{mode=t.dataset.mode;tabs.forEach(x=>x.classList.toggle('active',x===t));imageArea.style.display=mode==='image'?'block':'none';title.textContent=mode==='image'?'إنشاء فيديو من صورة':'إنشاء فيديو من نص';sub.textContent=mode==='image'?'ارفع صورة واكتب كيف تريد أن تتحرك داخل الفيديو.':'اكتب وصفاً واضحاً للمشهد الذي تريد إنشاءه.';}));
+document.getElementById('imageFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(f.size>10*1024*1024){alert('اختر صورة أقل من 10MB');e.target.value='';return;}imageData=f;const img=document.getElementById('preview');img.src=URL.createObjectURL(f);img.style.display='block';});
+document.getElementById('generate').addEventListener('click',()=>{const p=document.getElementById('prompt').value.trim(),s=document.getElementById('status');if(!p){s.style.display='block';s.textContent='اكتب وصف الفيديو أولاً.';return;}if(mode==='image'&&!imageData){s.style.display='block';s.textContent='ارفع صورة مرجعية أولاً.';return;}const data={mode,prompt:p,aspect_ratio:document.getElementById('ratio').value,duration_seconds:Number(document.getElementById('duration').value),style:document.getElementById('style').value,image_file:imageData?imageData.name:null};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ai-video-request.json';a.click();URL.revokeObjectURL(a.href);s.style.display='block';s.textContent='تم تجهيز ملف الطلب وتنزيله. هذه ليست نتيجة فيديو؛ الخطوة التالية هي ربط المنصة بمزوّد توليد فيديو فعلي عبر API.';});
+</script></body></html>
