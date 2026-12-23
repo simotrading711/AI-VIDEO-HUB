@@ -4,79 +4,75 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090d1b"><title>AI VIDEO HUB</title>
 <style>
-:root{--bg:#090d1b;--panel:#111a2d;--line:#24324d;--txt:#edf3ff;--muted:#9eacc5;--purple:#8057ff;--cyan:#22d3ee}
+:root{--bg:#090d1b;--panel:#111a2d;--line:#263653;--txt:#edf3ff;--muted:#9eacc5;--purple:#8057ff;--cyan:#22d3ee}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#28205b 0,transparent 38%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;background:#090d1bef;backdrop-filter:blur(12px);z-index:5}
-.brand{font-weight:900;font-size:20px}.brand b{color:var(--cyan)}.brand span{color:#a88aff}nav{display:flex;gap:22px;color:var(--muted);font-size:14px}nav a{color:inherit;text-decoration:none}
-.wrap{max-width:1160px;margin:auto;padding:30px 20px 65px}.hero{text-align:center;padding:24px 0 28px}.eyebrow{color:var(--cyan);font-size:13px;font-weight:700}.hero h1{font-size:clamp(28px,5vw,46px);margin:12px 0}.hero h1 em{font-style:normal;color:#a88aff}.hero p{color:var(--muted);max-width:700px;margin:auto;line-height:1.9}
-.tabs{display:flex;gap:10px;justify-content:center;margin:24px 0;flex-wrap:wrap}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:11px 20px;border-radius:12px;cursor:pointer;font-weight:700}.tab.active{background:linear-gradient(110deg,#6542dc,#3b6bd8);color:white;border-color:transparent}
-.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.8fr);gap:18px}.card{background:linear-gradient(145deg,#131e34,#0e1729);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 12px 40px #0002}.card h2{font-size:19px;margin:0 0 6px}.sub{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 18px}
-label{display:block;font-size:14px;font-weight:700;margin:15px 0 8px}textarea,select,input[type=password]{width:100%;background:#091225;border:1px solid #2b3b5b;border-radius:11px;padding:13px;color:var(--txt);font:inherit;outline:none}textarea{min-height:120px;resize:vertical}textarea:focus,select:focus,input:focus{border-color:var(--purple)}
-.drop{border:1px dashed #52658b;border-radius:14px;padding:20px;text-align:center;background:#0a1427;color:var(--muted);cursor:pointer}.drop strong{display:block;color:var(--txt);margin:7px 0}.drop input{display:none}.preview{max-width:100%;max-height:190px;border-radius:10px;margin-top:12px;display:none}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.primary{width:100%;border:0;border-radius:12px;padding:14px;margin-top:20px;background:linear-gradient(100deg,#8057ff,#347fe7);color:white;font-weight:800;font-size:15px;cursor:pointer}.primary:disabled{opacity:.55;cursor:wait}
-.note{font-size:12px;color:#aab8d0;line-height:1.8;margin-top:12px}.status{display:none;margin-top:14px;padding:12px;border-radius:10px;background:#172943;color:#d9e8ff;font-size:13px;line-height:1.8;overflow-wrap:anywhere}
-.sidebox{padding:15px;border:1px solid var(--line);border-radius:13px;background:#0b1528;margin-top:12px}.sidebox b{display:block;margin-bottom:5px}.sidebox p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}.pill{display:inline-block;font-size:11px;padding:4px 8px;border-radius:20px;background:#123b37;color:#74e6c0;margin-bottom:9px}
-.result{display:none;margin-top:18px}.result video{width:100%;border-radius:12px;background:#000}.download{display:inline-block;margin-top:10px;color:#9ddcff;font-weight:700}.footer{text-align:center;color:#73829d;font-size:12px;margin-top:35px}
-@media(max-width:800px){nav{display:none}.layout{grid-template-columns:1fr}.wrap{padding:20px 13px 45px}.card{padding:17px}}
-</style></head>
+header{padding:16px 5%;border-bottom:1px solid var(--line);background:#090d1bef;position:sticky;top:0;z-index:5}.brand{font-size:21px;font-weight:900}.brand b{color:var(--cyan)}.brand span{color:#a88aff}
+.wrap{max-width:1150px;margin:auto;padding:25px 16px 60px}.hero{text-align:center;padding:22px 0}.hero h1{font-size:clamp(27px,5vw,43px);margin:8px}.hero h1 em{color:#a88aff;font-style:normal}.hero p,.muted{color:var(--muted);line-height:1.8}
+.tabs{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:22px 0}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:12px 17px;border-radius:12px;font-weight:800;cursor:pointer}.tab.active{background:linear-gradient(110deg,#6542dc,#3b6bd8);color:white;border-color:transparent}
+.panel{display:none;background:linear-gradient(145deg,#131e34,#0e1729);border:1px solid var(--line);border-radius:18px;padding:18px}.panel.active{display:block}.panel h2{margin:0 0 8px;font-size:20px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.btn{display:inline-block;text-decoration:none;text-align:center;border:0;border-radius:11px;padding:12px 17px;background:linear-gradient(100deg,#8057ff,#347fe7);color:white;font-weight:800;cursor:pointer}.btn.secondary{background:#1a2a45;border:1px solid #344969}.framebox{background:#081225;border:1px solid #293a59;border-radius:13px;overflow:hidden}.framebox iframe{display:block;width:100%;height:75vh;min-height:520px;border:0;background:#fff}.hint{font-size:13px;color:#aab8d0;line-height:1.8;margin:12px 0}
+label{display:block;font-weight:700;margin:14px 0 7px}textarea,select,input{width:100%;background:#091225;border:1px solid #2b3b5b;border-radius:10px;padding:12px;color:var(--txt);font:inherit}textarea{min-height:105px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.status{padding:12px;border-radius:10px;background:#172943;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}.video{width:100%;max-height:520px;margin-top:14px;background:#000;border-radius:12px}.footer{text-align:center;color:#73829d;font-size:12px;margin-top:28px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.framebox iframe{height:68vh;min-height:430px}.panel{padding:14px}}
+</style>
+</head>
 <body>
-<header><div class="brand">AI <b>VIDEO</b> <span>HUB</span></div><nav><a href="#create">إنشاء فيديو</a><a href="#about">حول المنصة</a></nav><div class="pill">LTX-2.5 · مجاني بحصة محدودة</div></header>
+<header><div class="brand">AI <b>VIDEO</b> <span>HUB</span></div></header>
 <main class="wrap">
-<section class="hero"><div class="eyebrow">مدعوم بمحرك LTX-2.5 على Hugging Face</div><h1>حوّل <em>النصوص والصور</em> إلى فيديو</h1><p>اكتب وصف المشهد أو أضف صورة مرجعية، ثم أرسل الطلب مباشرة إلى مساحة LTX-2.5 المجانية. التوفر مرتبط بحصة GPU والطابور العام.</p></section>
-<div class="tabs"><button class="tab active" data-mode="text">✍️ نص إلى فيديو</button><button class="tab" data-mode="image">🖼️ صورة إلى فيديو</button></div>
-<section class="layout" id="create">
-<div class="card">
-<h2 id="formTitle">إنشاء فيديو من نص</h2><p class="sub" id="formSub">اكتب وصفاً واضحاً للمشهد الذي تريد إنشاءه.</p>
-<label for="prompt">وصف الفيديو</label><textarea id="prompt" placeholder="Example: A cinematic shot of a fox walking through a snowy forest, slow camera movement, sunrise light."></textarea>
-<div id="imageArea" style="display:none"><label>الصورة المرجعية</label><label class="drop" for="imageFile"><span>＋</span><strong>اضغط لاختيار صورة من هاتفك</strong><small>PNG أو JPG أو WEBP · أقل من 10MB</small><input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp"><img id="preview" class="preview" alt="معاينة الصورة"></label></div>
-<div class="row"><div><label for="ratio">أبعاد الفيديو</label><select id="ratio"><option value="9:16">عمودي 9:16 – TikTok / Reels</option><option value="16:9">أفقي 16:9 – YouTube</option><option value="1:1">مربع 1:1</option></select></div><div><label for="duration">المدة</label><select id="duration"><option value="2" selected>2 ثانيتان</option><option value="3">3 ثوانٍ</option><option value="4">4 ثوانٍ</option><option value="5">5 ثوانٍ</option><option value="auto">تلقائية حتى 15 ثانية (حصة أكبر)</option></select></div></div>
-<label for="hfToken">Hugging Face Token (اختياري)</label><input id="hfToken" type="password" autocomplete="off" placeholder="hf_... (اتركه فارغاً للتجربة العامة)">
-<p class="note">التوكن اختياري للمساحة العامة. إذا أدخلته، يُستخدم داخل هذه الصفحة فقط ولا يُحفظ في GitHub أو في التخزين الدائم. لا تشاركه مع أي شخص.</p>
-<button class="primary" id="generate">🎬 إنشاء الفيديو</button><div class="status" id="status" role="status"></div>
-<div class="result" id="result"><video id="video" controls playsinline></video><a id="download" class="download" target="_blank" rel="noopener">فتح / تحميل الفيديو</a></div>
-<p class="note">تنبيه: هذه الخدمة مجانية بحصة محدودة وليست غير محدودة. قد يظهر انتظار أو نفاد الحصة أو توقف مؤقت عند ازدحام GPU. لا توجد رسوم من هذا الموقع ولا ضمان لتوفر Hugging Face دائماً.</p>
+<section class="hero"><div style="color:var(--cyan);font-weight:800">منصة أدوات الفيديو بالذكاء الاصطناعي</div><h1>كل أدواتك في <em>مكان واحد</em></h1><p>اختار محرك التوليد اللي بغيتي. استعمل حسابك وحصتك المجانية مباشرة في الخدمة الأصلية.</p></section>
+<div class="tabs">
+<button class="tab active" data-panel="vidogrid">VidoGrid AI</button>
+<button class="tab" data-panel="flow">Google Flow</button>
+<button class="tab" data-panel="ltx">LTX-2.5</button>
 </div>
-<aside class="card"><h2>مساحة العمل</h2><p class="sub">اتصال بمحرك توليد فعلي</p><div class="sidebox"><span class="pill">مجاني بحدود</span><b>محرك LTX-2.5</b><p>الاتصال مباشر من المتصفح إلى Hugging Face عبر مكتبة Gradio الرسمية.</p></div><div class="sidebox"><b>🔐 خصوصية التوكن</b><p>لا نضع التوكن داخل ملفات الموقع أو مستودع GitHub.</p></div><div class="sidebox"><b>📱 مصمم للهاتف</b><p>واجهة متجاوبة مع شاشات Android والكمبيوتر.</p></div><div class="sidebox"><b>⚙️ حدود النموذج</b><p>المدة العادية من 2 إلى 5 ثوانٍ، أو تلقائية حتى 15 ثانية.</p></div></aside>
+
+<section class="panel active" id="vidogrid">
+<h2>VidoGrid AI</h2><p class="muted">استعمل الخطة المجانية ديالك. تسجيل الدخول والحصة كيبقاو تابعين لحساب VidoGrid.</p>
+<div class="actions"><a class="btn" href="https://vidogrid.ai/" target="_blank" rel="noopener">فتح VidoGrid في نافذة جديدة</a><a class="btn secondary" href="https://vidogrid.ai/profile/integration" target="_blank" rel="noopener">إعدادات الحساب</a></div>
+<div class="framebox"><iframe src="https://vidogrid.ai/" title="VidoGrid AI" loading="lazy" allow="clipboard-read; clipboard-write; fullscreen"></iframe></div>
+<p class="hint">إلا بان إطار أبيض أو رسالة منع العرض، راه VidoGrid مانع التضمين داخل مواقع أخرى. استعمل زر الفتح اللي فوق؛ ماشي عطل في AI VIDEO HUB. ما كاينش API مجاني مؤكد حسب صفحة الأسعار اللي وريتي.</p>
 </section>
-<div class="footer" id="about">AI VIDEO HUB · LTX-2.5 · خدمة خارجية مجانية بحصة محدودة</div>
+
+<section class="panel" id="flow">
+<h2>Google Flow</h2><p class="muted">استعمل رصيد Flow المجاني مباشرة بحساب Google ديالك.</p>
+<div class="actions"><a class="btn" href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener">فتح Google Flow في نافذة جديدة</a></div>
+<div class="framebox"><iframe src="https://labs.google/fx/tools/flow" title="Google Flow" loading="lazy" allow="clipboard-read; clipboard-write; fullscreen"></iframe></div>
+<p class="hint">قد يمنع Google عرض Flow داخل إطار خارجي لأسباب أمنية. إذا لم يفتح داخل الصفحة، استعمل الزر أعلاه. تسجيل الدخول والحصة يظلان لدى Google.</p>
+</section>
+
+<section class="panel" id="ltx">
+<h2>LTX-2.5 · Hugging Face</h2><p class="muted">محرك تجريبي مجاني بحصة GPU محدودة. لا تضع أي مفتاح سري إلا إذا كنت تعرف سبب استعماله.</p>
+<label for="prompt">وصف الفيديو</label><textarea id="prompt" placeholder="A cinematic sunset over the ocean, realistic, smooth camera movement"></textarea>
+<div class="grid"><div><label for="ratio">الأبعاد</label><select id="ratio"><option value="9:16">عمودي 9:16</option><option value="16:9">أفقي 16:9</option><option value="1:1">مربع 1:1</option></select></div><div><label for="duration">المدة</label><select id="duration"><option value="2">2 ثوانٍ</option><option value="3">3 ثوانٍ</option><option value="4">4 ثوانٍ</option><option value="5">5 ثوانٍ</option></select></div></div>
+<label for="imageFile">صورة مرجعية (اختيارية)</label><input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp">
+<button class="btn" id="generate" style="width:100%;margin-top:16px">إنشاء فيديو عبر LTX-2.5</button>
+<div class="status" id="status" hidden></div><video class="video" id="video" controls playsinline hidden></video>
+<p class="hint">قد لا تتوفر حصة GPU المجانية دائماً. إذا ظهر خطأ quota، انتظر تجدد الحصة. هذا المحرك لا يضمن توليد فيديو عند نفاد GPU.</p>
+</section>
+<div class="footer">AI VIDEO HUB · لا توجد اشتراكات أو مفاتيح API مدفوعة مدمجة في الموقع</div>
 </main>
+<script>
+const tabs=[...document.querySelectorAll('.tab')],panels=[...document.querySelectorAll('.panel')];
+tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===t));panels.forEach(p=>p.classList.toggle('active',p.id===t.dataset.panel));}));
+</script>
 <script type="module">
 import { Client, handle_file } from "https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js";
 const $=id=>document.getElementById(id);
-let mode="text", imageFile=null;
-const tabs=[...document.querySelectorAll(".tab")];
-function status(message){$("status").style.display="block";$("status").textContent=message;}
-tabs.forEach(t=>t.addEventListener("click",()=>{mode=t.dataset.mode;tabs.forEach(x=>x.classList.toggle("active",x===t));$("imageArea").style.display=mode==="image"?"block":"none";$("formTitle").textContent=mode==="image"?"إنشاء فيديو من صورة":"إنشاء فيديو من نص";$("formSub").textContent=mode==="image"?"ارفع صورة واكتب كيف تريد أن تتحرك داخل الفيديو.":"اكتب وصفاً واضحاً للمشهد الذي تريد إنشاءه.";}));
-$("imageFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;if(f.size>10*1024*1024){alert("اختَر صورة أقل من 10MB.");e.target.value="";return;}imageFile=f;$("preview").src=URL.createObjectURL(f);$("preview").style.display="block";});
-function videoUrl(item){if(!item)return "";if(typeof item==="string")return item;if(item.url)return item.url;if(item.path&&/^https?:/.test(item.path))return item.path;return "";}
-$("generate").addEventListener("click",async()=>{
- const prompt=$("prompt").value.trim();
- if(!prompt){status("اكتب وصف الفيديو أولاً.");return;}
- if(mode==="image"&&!imageFile){status("ارفع صورة مرجعية أولاً.");return;}
- const btn=$("generate");btn.disabled=true;$("result").style.display="none";
- status("كنربطو بمحرك LTX-2.5... قد يستغرق الاتصال بعض الوقت.");
+function show(s){$('status').hidden=false;$('status').textContent=s;}
+$('generate').addEventListener('click',async()=>{
+ const prompt=$('prompt').value.trim(),file=$('imageFile').files[0];
+ if(!prompt){show('كتب وصف الفيديو أولاً.');return;}
+ const btn=$('generate');btn.disabled=true;$('video').hidden=true;show('كنربطو بمحرك LTX-2.5...');
  try{
-  const token=$("hfToken").value.trim();
-  const options=token?{token}:undefined;
-  const client=await Client.connect("Lightricks/LTX-2.5",options);
-  const ratio=$("ratio").value;
-  let width=832,height=832;
-  if(ratio==="9:16"){width=832;height=1472;}
-  else if(ratio==="16:9"){width=1472;height=832;}
-  const autoLen=$("duration").value==="auto";
-  const duration=autoLen?2:Number($("duration").value);
-  const payload={prompt,image_path:imageFile?handle_file(imageFile):null,height,width,duration_s:duration,seed:42,decoder:"conv",auto_len:autoLen,randomize_seed:true,do_enhance:false};
-  status("تم الاتصال. كنرسلو الطلب؛ انتظر حتى يكمل الطابور والتوليد...");
-  const result=await client.predict("/run",payload);
-  const url=videoUrl(result?.data?.[0]);
-  if(!url)throw new Error("انتهى الطلب ولكن رابط الفيديو ما بانش في الرد. جرّب من صفحة LTX-2.5 للتأكد.");
-  $("video").src=url;$("download").href=url;$("result").style.display="block";
-  status("نجح التوليد! الفيديو واجد أسفل الزر.");
- }catch(err){
-  console.error(err);
-  let msg=err?.message||String(err);
-  if(/quota|ZeroGPU|GPU|queue|503|429|capacity/i.test(msg))msg+=". جرّب لاحقاً عندما تتوفر حصة GPU.";
-  status("تعذر إنشاء الفيديو: "+msg);
- }finally{btn.disabled=false;}
+  const client=await Client.connect('Lightricks/LTX-2.5');
+  const ratio=$('ratio').value;let width=832,height=832;
+  if(ratio==='9:16'){height=1472;}else if(ratio==='16:9'){width=1472;}
+  const payload={prompt,image_path:file?handle_file(file):null,height,width,duration_s:Number($('duration').value),seed:42,decoder:'conv',auto_len:false,randomize_seed:true,do_enhance:false};
+  show('تم الاتصال. كنستناو نتيجة التوليد...');
+  const result=await client.predict('/run',payload);
+  const item=result?.data?.[0],url=typeof item==='string'?item:(item?.url||item?.path||'');
+  if(!url)throw new Error('الرد ما فيهش رابط فيديو واضح.');
+  $('video').src=url;$('video').hidden=false;show('نجح التوليد! الفيديو ظاهر أسفل.');
+ }catch(e){show('تعذر إنشاء الفيديو: '+(e?.message||String(e)));}
+ finally{btn.disabled=false;}
 });
-</script></body></html>
+</script>
+</body></html>
